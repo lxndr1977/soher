@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@import "lite-youtube-embed/src/lite-yt-embed.css";
+
+
+@layer base {
+  :root {
+    /* Variações da cor red baseada em #e5050a */
+    --color-red-50: #fef7f7;
+    --color-red-100: #fdeaea;
+    --color-red-200: #fbd5d5;
+    --color-red-300: #f7b2b3;
+    --color-red-400: #f18587;
+    --color-red-500: #e85d60;
+    --color-red-600: #e5050a;
+    --color-red-700: #c1040a;
+    --color-red-800: #a0070c;
+    --color-red-900: #850a10;
+    --color-red-950: #480306;
+  }
+
+  html {
+    font-family: 'Roboto', system-ui, sans-serif;
+  }
+  
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  body {
+    @apply text-neutral-900;
+  }
+}

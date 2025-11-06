@@ -1,0 +1,168 @@
+---
+import { getCurrentLanguage, type SupportedLanguage } from '../utils/i18n';
+
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import LiteYoutubeEmbed from "../components/LiteYoutubeEmbed.astro";
+
+import BrandIcon from './BrandIcon.astro';
+
+import type { ProductData } from "../types/product";
+
+interface Props {
+  product: ProductData;
+  className?: string;
+}
+
+const { 
+  product,
+  className = ""
+} = Astro.props;
+
+// Detecta o idioma atual usando sua função existente
+const currentLanguage = getCurrentLanguage(Astro.url);
+
+const {
+  name,
+  image,
+  imageAlt,
+  description,
+  videoId,
+  videoSectionTitle,
+  videoTitle,
+  technicalTitle,
+  ctaText,
+  ctaUrl = "",
+  specs = [],
+  features
+} = product;
+
+// Textos padrão baseados no idioma atual (caso não estejam definidos no produto)
+const defaultTexts = {
+  pt: {
+    videoSectionTitle: "Vídeo do produto",
+    videoTitle: "Vídeo do produto", 
+    technicalTitle: "Ficha Técnica",
+    ctaText: "Solicite um orçamento",
+    videoDescription: "Confira no vídeo como a tecnologia da nossa linha de máquinas garante cortes perfeitos e mais produtividade para o seu negócio."
+  },
+  es: {
+    videoSectionTitle: "Video del producto",
+    videoTitle: "Video del producto",
+    technicalTitle: "Ficha Técnica", 
+    ctaText: "Solicite un presupuesto",
+    videoDescription: "Vea en el video cómo la tecnología de nuestra línea de máquinas garantiza cortes perfectos y más productividad para su negocio."
+  }
+};
+
+const texts = defaultTexts[currentLanguage] || defaultTexts.pt;
+
+// Use os valores do produto ou fallback para os padrões
+const finalVideoSectionTitle = videoSectionTitle || texts.videoSectionTitle;
+const finalVideoTitle = videoTitle || texts.videoTitle;
+const finalTechnicalTitle = technicalTitle || texts.technicalTitle;
+const finalCtaText = ctaText || texts.ctaText;
+---
+
+<Layout>
+   <!-- Hero Section -->
+   <section class={`bg-white ${className}`}>
+      <div class="max-w-6xl xl:container mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-28">
+         <div class="flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+            <div class="flex-1">
+               <Image src={image} alt={imageAlt} class="w-full h-auto" data-aos="fade-up" data-aos-duration="900"/>
+            </div>
+
+            <div class="flex-1">
+               <h1 class="mb-6 text-3xl xl:text-4xl text-balance">{name}</h1>
+               
+               {Array.isArray(description)
+                 ? description.map((paragraph) => (
+                     <p class="mb-6 leading-relaxed xl:text-lg">{paragraph}</p>
+                   ))
+                 : <p class="mb-6 leading-relaxed xl:text-lg">{description}</p>
+               }
+               
+               <a href={ctaUrl} 
+                  class="inline-flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition-colors"
+               >
+                  <BrandIcon name="whatsapp" class="w-5 h-5 mr-2 text-white fill-white" />
+                  {finalCtaText}
+               </a>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <!-- Video Section (opcional) -->
+   {videoId && (
+      <section>
+         <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 pt-14 pb-12 md:pb-28">
+            <h2 class="text-center text-3xl font-medium mb-4 text-balance tracking-tight">
+               {finalVideoSectionTitle}
+            </h2>
+            <p class="leading-relaxed text-lg mb-12 text-center text-balance">
+               {texts.videoDescription}
+            </p>
+
+            <LiteYoutubeEmbed videoId={videoId} playLabel={finalVideoTitle} class="mx-auto" />
+         </div>
+      </section>
+   )}
+
+   <!-- Features Section (opcional) -->
+   {features && (
+      <section class="bg-neutral-100">
+         <div class="max-w-7xl m-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-20 px-4 md:px-6 lg:px-8 py-12 md:py-28">
+            <div>
+               <h2 class="text-4xl md:text-5xl text-balance tracking-tight" data-aos="fade-in" data-aos-duration="900">{features.title}</h2>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+               {features.content.map((paragraph) => (
+                  <p class="leading-relaxed text-lg mb-6">{paragraph}</p>
+               ))}
+               
+               <a href={ctaUrl} 
+                  class="inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition-colors"
+               >
+                  <BrandIcon name="whatsapp" class="w-5 h-5 mr-2 text-white fill-white" />
+                  {finalCtaText}
+               </a>
+            </div>
+         </div>
+      </section>
+   )}
+
+   <!-- Technical Specifications -->
+   {specs.length > 0 && (
+      <section class="py-12 md:py-28">
+         <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 bg-white overflow-hidden">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">{finalTechnicalTitle} - {name}</h2>
+                     
+            <div class="container">
+               {specs.map((section) => (
+                  <div class="p-6">
+                     <h3 class="text-xl font-bold mb-6 text-neutral-900 border-b-1 border-neutral-500 pb-2">
+                        {section.title}
+                     </h3> 
+                     
+                     <div class="space-y-4 mb-8">
+                        {section.specifications.map((specification) => (
+                           <div class="flex flex-col border-b border-gray-300 pb-3">
+                              <p class="font-semibold text-neutral-900 mb-1 sm:mb-0">
+                                 {specification.label}
+                              </p>
+                              <p class="text-neutral-700">
+                                 {specification.value}
+                              </p>
+                           </div>
+                        ))}
+                     </div>
+                  </div>
+               ))}
+            </div>
+         </div>
+      </section>
+   )}
+</Layout>

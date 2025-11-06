@@ -1,0 +1,214 @@
+---
+// LanguageSwitcher.astro
+import { getCurrentLanguage, getTranslatedPath, type SupportedLanguage } from '../utils/i18n';
+
+import { Check } from '@lucide/astro';
+
+interface Props {
+  variant?: 'dropdown' | 'inline';
+}
+
+const { variant = 'dropdown' } = Astro.props;
+
+const currentLang = getCurrentLanguage(Astro.url);
+const currentPath = Astro.url.pathname; 
+
+const languages = [
+  { code: 'pt' as SupportedLanguage, name: 'BR', flag: '/images/flags/br.webp' },
+  { code: 'es' as SupportedLanguage, name: 'ES', flag: '/images/flags/es.webp' }
+];
+---
+
+{variant === 'inline' ? (
+  <!-- Layout Inline -->
+  <div class="flex items-center space-x-2">
+    {languages.map((lang) => (
+      <a 
+        href={getTranslatedPath(currentPath, lang.code)}
+        class={`inline-flex items-center px-3 py-2 rounded-md transition-all duration-200 ${
+          currentLang === lang.code 
+            ? 'bg-white border border-zinc-500 text-neutral-700 shadow-sm' 
+            : 'bg-white border border-neutral-300 text-neutral-700 hover:bg-neutral-50 hover:border-neutral-400'
+        }`}
+        title={`Mudar para ${lang.name}`}
+      >
+        <img 
+          src={lang.flag} 
+          alt={`${lang.name} flag`}
+          class="w-6 h-4 object-cover rounded-sm"
+          loading="lazy"
+        />
+        <span class="mx-2 text-sm font-medium">{lang.name}</span>
+        {currentLang === lang.code && (
+          <Check class="w-4 h-4"/>
+        )}
+      </a>
+    ))}
+  </div>
+) : (
+  <!-- Layout Dropdown -->
+  <div class="relative inline-block text-left" data-language-switcher>
+    <button 
+      class="inline-flex items-center justify-center w-full px-3 py-2 text-sm font-medium text-neutral-700 bg-white border border-neutral-300 rounded-md hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors duration-200"
+      aria-expanded="false"
+      aria-haspopup="true"
+      data-dropdown-button
+    >
+      <span class="mr-2">
+        <img 
+          src={languages.find(lang => lang.code === currentLang)?.flag} 
+          alt={`${languages.find(lang => lang.code === currentLang)?.name} flag`}
+          class="w-6 h-4 object-cover "
+          loading="lazy"
+        />
+      </span>
+      {languages.find(lang => lang.code === currentLang)?.name}
+      <svg 
+        class="w-6 h-4 ml-2 -mr-1 transition-transform duration-200" 
+        fill="none" 
+        stroke="currentColor" 
+        viewBox="0 0 24 24"
+        data-dropdown-arrow
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </button>
+
+    <div 
+      class="absolute right-0 z-50 w-auto mt-2 origin-top-right bg-white border border-neutral-300 rounded-md shadow-lg opacity-0 invisible scale-95 transition-all duration-200 transform"
+      data-dropdown-menu
+    >
+      <div class="py-1">
+        {languages.map((lang) => (
+          <a 
+            href={getTranslatedPath(currentPath, lang.code)}
+            class={`flex items-center px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors duration-200 ${
+              currentLang === lang.code ? 'bg-neutral-50 text-primary-600 font-medium' : ''
+            }`}
+          >
+            <span class="mr-3">
+              <img 
+                src={lang.flag} 
+                alt={`${lang.name} flag`}
+                class="w-6 h-4 object-cover rounded-sm"
+                loading="lazy"
+              />
+            </span>
+            {lang.name}
+            {currentLang === lang.code && (
+              <Check  class="w-4 h-4"/>
+            )}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'dropdown' && (
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function() {
+      const switchers = document.querySelectorAll('[data-language-switcher]');
+      
+      switchers.forEach(switcher => {
+        const button = switcher.querySelector('[data-dropdown-button]');
+        const menu = switcher.querySelector('[data-dropdown-menu]');
+        const arrow = switcher.querySelector('[data-dropdown-arrow]');
+        
+        if (!button || !menu) return;
+        
+        let isOpen = false;
+        
+        // Função para abrir dropdown
+        function openDropdown() {
+          isOpen = true;
+          menu.classList.remove('opacity-0', 'invisible', 'scale-95');
+          menu.classList.add('opacity-100', 'visible', 'scale-100');
+          button.setAttribute('aria-expanded', 'true');
+          if (arrow) {
+            arrow.classList.add('rotate-180');
+          }
+        }
+        
+        // Função para fechar dropdown
+        function closeDropdown() {
+          isOpen = false;
+          menu.classList.remove('opacity-100', 'visible', 'scale-100');
+          menu.classList.add('opacity-0', 'invisible', 'scale-95');
+          button.setAttribute('aria-expanded', 'false');
+          if (arrow) {
+            arrow.classList.remove('rotate-180');
+          }
+        }
+        
+        // Toggle no clique do botão
+        button.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          if (isOpen) {
+            closeDropdown();
+          } else {
+            openDropdown();
+          }
+        });
+        
+        // Hover para desktop (mantém a funcionalidade original)
+        switcher.addEventListener('mouseenter', function() {
+          if (window.innerWidth >= 768) { // md breakpoint
+            openDropdown();
+          }
+        });
+        
+        switcher.addEventListener('mouseleave', function() {
+          if (window.innerWidth >= 768) { // md breakpoint
+            closeDropdown();
+          }
+        });
+        
+        // Fechar ao clicar fora
+        document.addEventListener('click', function(e) {
+          if (!switcher.contains(e.target)) {
+            closeDropdown();
+          }
+        });
+        
+        // Fechar com ESC
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && isOpen) {
+            closeDropdown();
+          }
+        });
+        
+        // Navegação com teclado
+        button.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (isOpen) {
+              closeDropdown();
+            } else {
+              openDropdown();
+            }
+          }
+        });
+      });
+    });
+  </script>
+)}
+
+{variant === 'dropdown' && (
+  <style>
+    /* Fallback para casos onde o JS não carregar */
+    @media (hover: hover) and (pointer: fine) {
+      [data-language-switcher]:hover [data-dropdown-menu] {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+      }
+      
+      [data-language-switcher]:hover [data-dropdown-arrow] {
+        transform: rotate(180deg);
+      }
+    }
+  </style>
+)}

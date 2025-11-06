@@ -1,0 +1,26 @@
+---
+export interface Props {
+  videoId: string;
+  playLabel?: string;
+  params?: string;
+  class?: string;
+}
+
+const { videoId, playLabel = "Play", params = "", class: extraClass = "" } = Astro.props;
+
+// Importa os estilos
+import 'lite-youtube-embed/src/lite-yt-embed.css';
+---
+
+<script>
+  // Importa o JavaScript quando necessário
+  import 'lite-youtube-embed/src/lite-yt-embed.js';
+</script>
+
+<lite-youtube 
+  videoid={videoId} 
+  playlabel={playLabel}
+  params={params}
+  class={extraClass}
+>
+</lite-youtube>

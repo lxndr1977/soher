@@ -1,0 +1,117 @@
+---
+import type { ProductData } from '../types/product';
+import { getAllProducts, getProductsByCategory } from '../data/products';
+import { Image } from 'astro:assets';
+
+interface Props {
+  category?: string;
+  title?: string;
+  showDescription?: boolean;
+  gridCols?: 'auto' | '1' | '2' | '3' | '4';
+}
+
+const { 
+  category, 
+  title = 'Nossos Produtos', 
+  showDescription = true,
+  gridCols = 'auto'
+} = Astro.props;
+
+// Busca produtos por categoria ou todos
+const products: ProductData[] = category 
+  ? getProductsByCategory(category)
+  : getAllProducts();
+
+// Define classes do grid baseado na prop
+const gridClasses = {
+  'auto': 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+  '1': 'grid-cols-1',
+  '2': 'grid-cols-1 md:grid-cols-2',
+  '3': 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+  '4': 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+};
+---
+
+<section class="py-12 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <!-- Título da seção -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        {title}
+      </h2>
+      {category && (
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Conheça nossa linha completa de {category}
+        </p>
+      )}
+    </div>
+
+    <!-- Grid de produtos -->
+    <div class={`grid gap-8 ${gridClasses[gridCols]}`}>
+      {products.map((product) => (
+        <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+          <!-- Imagem do produto -->
+          <div class="relative overflow-hidden bg-gray-100">
+            <Image 
+              src={product.image} 
+              alt={product.imageAlt}
+              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            {product.tags && product.tags.length > 0 && (
+              <div class="absolute top-4 left-4 flex flex-wrap gap-1">
+                {product.tags.slice(0, 2).map((tag) => (
+                  <span class="px-2 py-1 bg-blue-600 text-white text-xs rounded-full">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <!-- Conteúdo do card -->
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+              {product.name}
+            </h3>
+            
+            {showDescription && product.description && (
+              <p class="text-gray-600 mb-4 line-clamp-3">
+                {Array.isArray(product.description) 
+                  ? product.description[0] 
+                  : product.description}
+              </p>
+            )}
+
+            <!-- Botões de ação -->
+            <div class="flex gap-3">
+              <a 
+                href={`/produtos/${product.slug}`}
+                class="flex-1 bg-neutral-900 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-center font-medium"
+              >
+                Ver Detalhes
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Mensagem caso não encontre produtos -->
+    {products.length === 0 && (
+      <div class="text-center py-12">
+        <p class="text-gray-500 text-lg">
+          Nenhum produto encontrado{category ? ` na categoria "${category}"` : ''}.
+        </p>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

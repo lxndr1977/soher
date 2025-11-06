@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+
+import imgBusiness from "../../assets/images/fachada.png";
+import logoSoher from "../assets/images/logo-soher-maquinas.jpg";
+---
+
+<Layout title="Sobre">
+   <section class="bg-neutral-100">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-28">
+         <div class="flex flex-col md:flex-row md:gap-20 items-center gap-8">
+            <div class="flex-1 w-full">
+               <Image
+                  src={imgBusiness}
+                  alt="Láminas Soher"
+                  class="w-full h-auto max-w-full rounded-lg"
+                  data-aos="fade-up"
+                  data-aos-duration="600"
+               />
+            </div>
+
+            <div class="flex-1 text-center md:text-left">
+               <p
+                  class="text-lg md:text-xl lg:text-2xl xl:text-3xl tracking-tight mb-6 leading-tight"
+                  data-aos="fade-in"
+                  data-aos-duration="900"
+                  data-aos-delay="200"
+               >
+                  Con 35 años de experiencia en el mercado, Soher es referencia en
+                  la fabricación de cortadoras industriales de embutidos, quesos y
+                  fiambres.
+               </p>
+
+               <p
+                  class="text-base md:text-lg xl:text-xl leading-relaxed"
+                  data-aos="fade-in"
+                  data-aos-duration="900"
+                  data-aos-delay="400"
+               >
+                  Desde el inicio de su trayectoria, la empresa se consolidó como
+                  especialista en el sector, desarrollando proyectos innovadores que
+                  se convirtieron en un referente en el mercado nacional.
+               </p>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section>
+      <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-28">
+         <div class="space-y-6 text-center md:text-left">
+            <p
+               class="text-lg md:text-xl lg:text-2xl xl:text-3xl tracking-tight text-balance leading-tight"
+            >
+               Soher nació con el propósito de ofrecer al mercado equipos
+               robustos, eficientes y seguros, capaces de atender las más altas
+               exigencias de la industria alimentaria.
+            </p>
+            <p class="text-base md:text-lg xl:text-xl leading-relaxed">
+               A lo largo de los años, invirtió en tecnología 100% brasileña,
+               combinando ingeniería de vanguardia, materiales de calidad y
+               soluciones que garantizan durabilidad, precisión y productividad
+               a sus clientes.
+            </p>
+         </div>
+      </div>
+   </section>
+
+   <section class="pb-16 md:pb-28">
+      <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+         <div class="space-y-8 text-center md:text-left">
+            <div class="flex justify-center pb-12 md:pb-20">
+               <img
+                  class="w-full max-w-sm md:max-w-md lg:max-w-lg h-auto"
+                  src={`${import.meta.env.BASE_URL}logo-soher-maquinas.svg`}
+                  alt="Logo Soher Máquinas"
+                  data-aos="fade-up"
+                  data-aos-duration="900"
+               />
+            </div>
+
+            <p class="text-base md:text-lg xl:text-xl leading-relaxed">
+               Hoy, la marca se fortalece con la visión de Soher 4.0, que une
+               tradición e innovación para entregar equipos inteligentes,
+               preparados para acompañar los nuevos desafíos de la industria. Más
+               que fabricar cortadoras, Soher ofrece confianza, soporte y
+               eficiencia, ayudando a las empresas a elevar su producción con
+               seguridad y calidad.
+            </p>
+
+            <p class="text-base md:text-lg xl:text-xl leading-relaxed">
+               Con un equipo altamente calificado y comprometido, Soher mantiene
+               el enfoque en ofrecer no solo máquinas, sino también una atención
+               cercana y especializada, garantizando la mejor experiencia para
+               cada cliente.
+            </p>
+         </div>
+      </div>
+   </section>
+</Layout>

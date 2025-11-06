@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+
+import Layout from "../../layouts/Layout.astro";
+
+import BrandIcon from "../../components/BrandIcon.astro";
+
+import imgLaminas from "../../assets/images/laminas.png";
+import imgSuporte from "../../assets/images/suporte.png";
+
+import { getFeaturedProducts } from "../../utils/featuredProducts";
+
+const specificProducts = getFeaturedProducts(["fa-150", "fa-400", "fa-600"]);
+---
+<Layout title="Servicios | Soher Máquinas">
+   <section>
+      <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-20 bg-white">
+         <h1 class="text-3xl md:text-4xl lg:text-5xl font-medium mb-3 text-center leading-tight">
+            Conoce nuestros servicios
+         </h1>
+         <p class="text-base md:text-lg mb-12 text-center max-w-3xl mx-auto leading-relaxed">
+            Soporte, mantenimiento y afilado de cuchillas para cortes perfectos y
+            producción sin interrupciones.
+         </p>
+         
+         <!-- Primeira seção: Afiação de lâminas -->
+         <div class="flex flex-col md:flex-row md:gap-20 items-center gap-8 mb-16 md:mb-20">
+            <div class="flex-1 w-full order-1 md:order-1">
+               <Image
+                  src={imgLaminas}
+                  alt="Cuchillas Soher"
+                  class="w-full h-auto max-w-full rounded-lg"
+                  data-aos="fade-up"
+                  data-aos-duration="600"
+               />
+            </div>
+
+            <div class="flex-1 text-center md:text-left order-2 md:order-2">
+               <h2 class="mb-4 md:mb-6 text-2xl md:text-3xl text-balance leading-tight">
+                  Afilado de cuchillas
+               </h2>
+
+               <p class="mb-6 leading-relaxed text-base md:text-lg">
+                  Las cuchillas correctas garantizan cortes estandarizados que valorizan
+                  quesos, fiambres y embutidos, reducen pérdidas con mejor
+                  aprovechamiento de los alimentos y ofrecen alta durabilidad,
+                  disminuyendo cambios frecuentes y costos adicionales.
+               </p>
+
+               <a
+                  href="https://wa.me/5551999833922?text=¡Hola!%20Me%20gustaría%20hablar%20sobre%20el%20afilado%20de%20cuchillas."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 hover:bg-red-700 text-white font-medium transition-colors duration-200"
+               >
+                  <BrandIcon
+                     name="whatsapp"
+                     class="w-5 h-5 mr-2 text-white fill-white"
+                  />
+                  Habla con un vendedor
+               </a>
+            </div>
+         </div>
+
+         <!-- Segunda seção: Manutenção e Suporte (ordem invertida no desktop) -->
+         <div class="flex flex-col md:flex-row md:gap-20 items-center gap-8">
+            <div class="flex-1 w-full order-1 md:order-2">
+               <Image
+                  src={imgSuporte}
+                  alt="Soporte y Mantenimiento Soher"
+                  class="w-full h-auto max-w-full rounded-lg"
+                  data-aos="fade-up"
+                  data-aos-duration="600"
+               />
+            </div>
+
+            <div class="flex-1 text-center md:text-left order-2 md:order-1">
+               <h2 class="mb-4 md:mb-6 text-2xl md:text-3xl text-balance leading-tight">
+                  Mantenimiento y Soporte
+               </h2>
+
+               <p class="mb-6 leading-relaxed text-base md:text-lg">
+                  Ofrecemos servicios especializados de mantenimiento y soporte
+                  para cortadoras de fiambres y embutidos, garantizando el máximo
+                  rendimiento y durabilidad de sus equipos. Nuestra atención es
+                  rápida y eficiente, con profesionales capacitados para identificar
+                  y solucionar problemas, además de realizar ajustes y revisiones preventivas.
+               </p>
+
+               <a
+                  href="https://wa.me/5551999833922?text=¡Hola!%20Me%20gustaría%20hablar%20sobre%20mantenimiento%20y%20soporte."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 hover:bg-red-700 text-white font-medium transition-colors duration-200"
+               >
+                  <BrandIcon
+                     name="whatsapp"
+                     class="w-5 h-5 mr-2 text-white fill-white"
+                  />
+                  Habla con un especialista
+               </a>
+            </div>
+         </div>
+      </div>
+   </section>
+</Layout>

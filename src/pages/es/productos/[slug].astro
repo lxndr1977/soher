@@ -1,0 +1,34 @@
+---
+// src/pages/es/productos/[slug].astro - Página de produto em espanhol
+import ProductPage from '../../../components/ProductPage.astro';
+import { getProduct, getAllProducts } from '../../../data/products';
+import { getCurrentLanguage } from '../../../utils/i18n';
+
+export async function getStaticPaths() {
+  // Gera rotas apenas para produtos em espanhol
+  const products = getAllProducts('es');
+  
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product }
+  }));
+}
+
+const { slug } = Astro.params;
+const { product } = Astro.props;
+
+// Detecta o idioma atual (será sempre 'es' nesta rota)
+const currentLang = getCurrentLanguage(Astro.url);
+
+if (!product) {
+  return Astro.redirect('/es/404');
+}
+---
+
+<ProductPage product={product} />
+
+<!-- Ou para casos específicos, você pode sobrescrever props -->
+<!-- <ProductPage 
+  product={product} 
+  className="custom-class"
+/> -->

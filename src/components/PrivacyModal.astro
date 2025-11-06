@@ -1,0 +1,88 @@
+---
+// PrivacyModal.astro - Versão atualizada com suporte a i18n
+import { Check } from "@lucide/astro";
+import { getPrivacyModalConfig } from '../config/privacyModal.config';
+import { getCurrentLanguage } from '../utils/i18n';
+
+// Detecta o idioma atual baseado na URL
+const currentLang = getCurrentLanguage(Astro.url);
+
+// Obtém a configuração do modal para o idioma atual
+const config = getPrivacyModalConfig(currentLang);
+---
+
+<div id="privacy-modal" class="fixed bottom-4 left-4 max-w-sm md:max-w-md lg:max-w-lg bg-white border border-zinc-100 rounded-lg shadow-lg p-4 z-50 transform transition-transform duration-300">
+  <div class="flex flex-col space-y-3 md:flex-row md:items-center md:space-y-0 md:space-x-4">
+    <p class="text-xs text-gray-700 leading-relaxed md:flex-1">
+      {config.message} <a href={config.privacyPolicyLink.href} class="underline">{config.privacyPolicyLink.text}</a>
+    </p>
+    
+    <button 
+      id="accept-privacy" 
+      class="flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200 text-xs md:flex-shrink-0 hover:cursor-pointer"
+    >
+      <Check class="w-5 h-5 mr-2" />
+      {config.acceptButton.text}
+    </button>
+  </div>
+</div>
+
+<script define:vars={{ currentLang }} is:inline>
+  function setCookie(name, value, hours) {
+    const date = new Date();
+    date.setTime(date.getTime() + (hours * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+  }
+
+  function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+      let c = ca[i];
+      while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+      if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+  }
+
+  // Cookie name específico por idioma para permitir aceitar separadamente
+  const cookieName = `privacy-accepted-${currentLang}`;
+  const hasAcceptedCookies = getCookie(cookieName);
+  const modal = document.getElementById('privacy-modal');
+  const acceptButton = document.getElementById('accept-privacy');
+
+  if (!hasAcceptedCookies) {
+    modal.style.display = 'block';
+  } else {
+    modal.style.display = 'none';
+  }
+
+  acceptButton.addEventListener('click', () => {
+    setCookie(cookieName, 'true', 24 * 30); // 30 dias
+    
+    modal.style.transform = 'translateX(-100%)';
+    modal.style.opacity = '0';
+    
+    setTimeout(() => {
+      modal.style.display = 'none';
+    }, 300);
+  });
+</script>
+
+<style>
+  #privacy-modal {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+</style>

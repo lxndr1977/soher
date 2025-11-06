@@ -1,0 +1,292 @@
+---
+import { Image } from "astro:assets";
+
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import LiteYoutubeEmbed from "../../components/LiteYoutubeEmbed.astro";
+
+import {
+   SquareCheck,
+   CircleCheck,
+   Cpu,
+   Scissors,
+   Headphones,
+} from "@lucide/astro";
+
+import BrandIcon from "../../components/BrandIcon.astro";
+
+import imgLaminas from "../../assets/images/laminas.png";
+
+import FeaturedProductsHome from "../../components/FeaturedProductsHome.astro";
+import { getFeaturedProducts } from "../../utils/featuredProducts";
+import { getFeaturedProductsI18n } from "../../data/products";
+
+// Carrega os dados dos produtos que você quer exibir
+const featuredProducts = getFeaturedProductsI18n([
+   "fa-150",
+   "fa-150",
+   "fa-400",
+   "fa-600",
+   "cubetadeira-evolution",
+]);
+
+
+---
+
+<Layout title="Soher Máquinas | Cortadoras Industriales">
+   <Hero
+      title="Cortadoras Industriales de Alto Rendimiento"
+      subtitle="Las cortadoras industriales de Soher Máquinas garantizan cortes uniformes, mayor aprovechamiento y productividad para su negocio."
+      buttonText="Hable con un vendedor"
+      buttonUrl="https://wa.me/5551999833922?text=¡Hola!%20Me%20gustaría%20obtener%20información%20sobre%20los%20productos%20de%20Soher%20Máquinas."
+   />
+   
+   <section
+      class="relative max-w-2xl xl:max-w-3xl mx-auto px-4 md:px-6 lg:px-8 py-32 text-center"
+   >
+      <h2 class="text-2xl xl:text-3xl mb-4 text-balance">
+         Con 35 años de experiencia en el mercado, Soher Máquinas se dedica al
+         desarrollo y fabricación de cortadoras industriales de fiambres,
+         quesos y embutidos.
+      </h2>
+   </section>
+
+   <section
+      class="relative max-w-7xl xl:container mx-auto px-4 md:px-6 lg:px-8 pb-32"
+   >
+      <div class="grid grid-cols md:grid-cols-4 gap-20 text-center">
+         <div data-aos="fade-up" data-aos-duration="600">
+            <CircleCheck class="w-8 h-8 mx-auto text-red-600 mb-3" />
+            <h3 class="text-lg font-medium mb-1 text-red-600">
+               Calidad Comprobada
+            </h3>
+            <p class="text-neutral-950 leading-relaxed">
+               Máquinas diseñadas para alto rendimiento, precisión y
+               durabilidad
+            </p>
+         </div>
+
+         <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+            <Cpu class="w-8 h-8 mx-auto text-red-600 mb-3" />
+
+            <h3 class="text-lg font-medium mb-1 text-red-600">
+               Tecnología Nacional
+            </h3>
+            <p class="text-neutral-950 leading-relaxed">
+               Máquinas con soluciones innovadoras creadas y producidas en Brasil
+            </p>
+         </div>
+
+         <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+            <Scissors class="w-8 h-8 mx-auto text-red-600 mb-3" />
+
+            <h3 class="text-lg font-medium mb-1 text-red-600">
+               Eficiencia en el corte
+            </h3>
+            <p class="text-neutral-950 leading-relaxed">
+               Precisión que garantiza mejor aprovechamiento y estandarización
+            </p>
+         </div>
+
+         <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+            <Headphones class="w-8 h-8 mx-auto text-red-600 mb-3" />
+
+            <h3 class="text-lg font-medium mb-1 text-red-600">
+               Soporte Técnico
+            </h3>
+            <p class="text-neutral-950 leading-relaxed">
+               Soporte técnico especializado siempre que su empresa lo necesite
+            </p>
+         </div>
+      </div>
+   </section>
+
+   <!-- <FeaturedProductsHome products={specificProducts} /> -->
+
+   <FeaturedProductsHome productI18n={featuredProducts} />
+
+
+   <section class="bg-white">
+      <div class="container mx-auto px-4 md:px-6 lg:px-8 py-32 bg-white">
+         <div class="max-w-3xl">
+            <h2
+               class="mb-6 text-3xl text-balance"
+               data-aos="fade-in"
+               data-aos-duration="900"
+            >
+               Nuestras cortadoras están desarrolladas para atender diferentes
+               demandas del mercado alimentario, garantizando eficiencia, calidad
+               y productividad
+            </h2>
+
+            <p class="mb-12 text-base xl:text-lg leading-relaxed">
+               Las cortadoras de Soher Máquinas son la elección ideal para quienes
+               buscan precisión y resultados en los segmentos de:
+            </p>
+         </div>
+
+         <div class="grid grid-cols-1 md:grid-cols-3">
+            <div class="border-t border-b border-neutral-200 px-6 py-12">
+               <h3 class="text-lg font-medium mb-3 text-red-600">
+                  Supermercados
+               </h3>
+               <p>
+                  Más agilidad y cortes estandarizados que valorizan el producto
+                  en la góndola.
+               </p>
+            </div>
+            <div
+               class="border-t border-b md:border-l md:border-r border-neutral-200 px-6 py-12"
+            >
+               <h3 class="text-lg font-medium mb-3 text-red-600">Lácteos</h3>
+               <p>
+                  Precisión en el corte, garantizando mejor aprovechamiento y reducción
+                  de pérdidas.
+               </p>
+            </div>
+            <div class="border-t border-b border-neutral-200 px-6 py-12">
+               <h3 class="text-lg font-medium mb-3 text-red-600">
+                  Frigoríficos
+               </h3>
+               <p>
+                  Robustez y alto rendimiento para soportar grandes volúmenes de
+                  producción diaria.
+               </p>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section>
+      <div class="container mx-auto px-4 md:px-6 lg:px-8 pb-32 bg-white">
+         <div class="flex flex-col md:flex-row gap-10 md:gap-20 items-center">
+            <div class="flex-1">
+               <Image
+                  src={imgLaminas}
+                  alt="Cuchillas Soher"
+                  data-aos="fade-up"
+                  data-aos-duration="800"
+               />
+            </div>
+
+            <div class="flex-1">
+               <h2 class="mb-6 text-3xl text-balance">Cuchillas Rotativas</h2>
+
+               <p class="mb-6 leading-relaxed">
+                  Las cuchillas correctas garantizan cortes estandarizados que valorizan
+                  quesos, fiambres y embutidos, reducen pérdidas con mejor
+                  aprovechamiento de los alimentos y ofrecen alta durabilidad,
+                  disminuyendo cambios frecuentes y costos extras.
+               </p>
+
+               <p class="mb-6 leading-relaxed">
+                  Trabajamos con diferentes modelos para atender a las más
+                  variadas necesidades:
+               </p>
+
+               <ul class="space-y-2 mb-8">
+                  <li class="flex items-start gap-2">
+                     <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+                     <span>Cuchillas dentadas y teflonadas de hasta 460 mm</span>
+                  </li>
+
+                  <li class="flex items-start gap-2">
+                     <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+                     <span>Fabricación a medida de cuchillas de hasta 370 mm</span>
+                  </li>
+
+                  <li class="flex items-start gap-2">
+                     <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+                     <span>Filo liso normal y teflonadas</span>
+                  </li>
+               </ul>
+
+               <a
+                  href=""
+                  class="inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium"
+               >
+                  <BrandIcon
+                     name="whatsapp"
+                     class="w-5 h-5 mr-2 text-white fill-white"
+                  />
+                  Hable con un vendedor
+               </a>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section class="bg-neutral-50 py-28">
+      <div
+         class="container mx-auto px-4 md:px-6 lg:px-8"
+         data-aos="fade-up"
+         data-aos-duration="600"
+      >
+         <div
+            class="max-w-3xl mx-auto text-center md:text-left md:flex-1 mb-12"
+         >
+            <h2 class="mb-4 text-4xl font-medium text-balance text-center">
+               Nuestros Servicios
+            </h2>
+            <p class="text-lg leading-relaxed text-center">
+               Ofrecemos servicios de afilado profesional de cuchillas y
+               mantenimiento de las máquinas.
+            </p>
+         </div>
+
+         <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2">
+            <div class="border-t border-b border-neutral-200 px-6 py-12">
+               <h3 class="text-lg font-medium mb-3 text-red-600">
+                  Afilado de Cuchillas
+               </h3>
+               <p>
+                  Afilado profesional de cuchillas, garantizando que cada corte
+                  continúe preciso y económico, sin la necesidad de cambios
+                  frecuentes.
+               </p>
+            </div>
+            <div
+               class="border-t border-b md:border-l border-neutral-200 px-6 py-12"
+            >
+               <h3 class="text-lg font-medium mb-3 text-red-600">Mantenimiento</h3>
+               <p>
+                  Servicios completos de mantenimiento preventivo y correctivo
+                  reduciendo riesgos de fallas y evitando paradas que perjudican la
+                  producción.
+               </p>
+            </div>
+         </div>
+
+         <div class="flex justify-center mt-12">
+            <a
+               href="https://wa.me/5551999833922?text=¡Hola!%20Me%20gustaría%20obtener%20información%20sobre%20los%20productos%20de%20Soher%20Máquinas."
+               class="inline-flex w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition"
+            >
+               <BrandIcon
+                  name="whatsapp"
+                  class="w-5 h-5 mr-2 text-white fill-white"
+               />
+               Solicite un presupuesto
+            </a>
+         </div>
+      </div>
+   </section>
+
+   <section>
+      <div class="max-w-4xl texte-center mx-auto px-4 md:px-6 lg:px-8 py-28">
+         <h2 class="text-center text-3xl font-medium mb-4">
+            Lo que dicen nuestros clientes
+         </h2>
+         <p class="leading-relaxed text-lg mb-12 text-center text-balance">
+            Testimonios reales de clientes que aumentaron eficiencia,
+            productividad y calidad con nuestros equipos
+         </p>
+
+         <LiteYoutubeEmbed
+            videoId="JI3WgegNI3E"
+            playLabel="Testimonios de Clientes"
+            class="mx-auto"
+         />
+      </div>
+   </section>
+</Layout>

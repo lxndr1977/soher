@@ -1,0 +1,209 @@
+---
+// Footer.astro - Versão atualizada com suporte a i18n
+import { Phone, MapPin, Mail } from "@lucide/astro";
+import { getFooterConfig } from "../config/footer.config";
+import { getCurrentLanguage } from "../utils/i18n";
+import BrandIcon from "./BrandIcon.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+// Detecta o idioma atual baseado na URL
+const currentLang = getCurrentLanguage(Astro.url);
+
+// Obtém a configuração do footer para o idioma atual
+const config = getFooterConfig(currentLang);
+---
+
+<footer class="bg-neutral-950">
+   <!-- CTA Section -->
+   <div class="bg-red-600">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10">
+         <div
+            class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-32"
+         >
+            <div class="text-center md:text-left md:flex-1 text-white">
+               <h2
+                  class="mb-2 text-3xl font-medium text-balance tracking-tight"
+               >
+                  {config.cta.title}
+               </h2>
+               <p class="leading-relaxed text-lg">
+                  {config.cta.description}
+               </p>
+            </div>
+
+            <a
+               href={config.cta.button.href}
+               target="_blank"
+               class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-neutral-900 hover:bg-neutral-950 text-white font-medium md:flex-shrink-0 transition-colors duration-200"
+            >
+               <BrandIcon
+                  name="whatsapp"
+                  class="w-5 h-5 mr-2 text-white fill-white"
+               />
+               {config.cta.button.text}
+            </a>
+         </div>
+      </div>
+   </div>
+
+   <!-- Main Footer Content -->
+   <div
+      class="max-w-6xl xl:container mx-auto text-white px-4 lg:px-8 text-center md:text-start"
+   >
+      <div class="flex flex-col md:flex-row py-32 gap-20">
+         <!-- Logo and Social Media -->
+         <div class="flex-1">
+            <div class="mb-12">
+               <a href={config.logo.href}>
+                  <img
+                     class="h-12 xl:h-14 w-auto mx-auto md:mx-0"
+                     src={config.logo.src}
+                     alt={config.logo.alt}
+                  />
+               </a>
+            </div>
+
+            <div>
+               <h3 class="mb-8 font-medium">{config.socialMedia.title}</h3>
+
+               <div class="inline-flex gap-8">
+                  {
+                     config.socialMedia.links.map((social) => (
+                        <a
+                           href={social.href}
+                           class="bg-red-600 hover:bg-red-700 rounded-full p-2"
+                           target="_blank"
+                           aria-label={social.name}
+                        >
+                           {social.name === "Instagram" && (
+                              <svg
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 width="24"
+                                 height="24"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor"
+                                 fill="none"
+                                 stroke-width="1.75"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 class="w-6 h-6 text-white"
+                              >
+                                 <path
+                                    stroke="none"
+                                    d="M0 0h24v24H0z"
+                                    fill="none"
+                                 />
+                                 <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
+                                 <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                 <path d="M16.5 7.5v.01" />
+                              </svg>
+                           )}
+                           {social.name === "Facebook" && (
+                              <svg
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 width="24"
+                                 height="24"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.75"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 class="w-6 h-6 text-white"
+                              >
+                                 <path
+                                    stroke="none"
+                                    d="M0 0h24v24H0z"
+                                    fill="none"
+                                 />
+                                 <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+                              </svg>
+                           )}
+                        </a>
+                     ))
+                  }
+               </div>
+            </div>
+         </div>
+
+         <!-- Location -->
+         <div class="flex-1">
+            <h3 class="mb-6 uppercase text-sm font-medium tracking-widest">
+               {config.location.title}
+            </h3>
+            <p>{config.location.address.street}</p>
+            <p>
+               {config.location.address.district}, {
+                  config.location.address.city
+               }, {config.location.address.state}
+            </p>
+            <p class="mb-6">{config.location.address.zipCode}</p>
+            <a
+               class="flex flex-row items-center justify-center md:justify-start text-sm mt-4"
+               href={config.location.mapLink.href}
+               target="_blank"
+            >
+               <MapPin class="w-4 h-4 mr-2" />{config.location.mapLink.text}
+            </a>
+         </div>
+
+         <!-- Contact -->
+         <div class="flex-1 flex flex-col space-y-4">
+            <h3
+               class="mb-6 font-medium uppercase text-sm font-medium tracking-widest"
+            >
+               {config.contact.title}
+            </h3>
+
+            <a
+               href={config.contact.phone.href}
+               class="flex flex-row items-center justify-center md:justify-start text-xl xl:text-2xl font-medium"
+            >
+               <Phone class="w-6 h-6 mr-3" />{config.contact.phone.number}
+            </a>
+
+            <a
+               href={config.contact.whatsapp.href}
+               target="_blank"
+               class="flex flex-row items-center justify-center md:justify-start text-xl xl:text-2xl font-medium"
+            >
+               <BrandIcon
+                  name="whatsapp"
+                  class="w-5 h-5 mr-3 text-white fill-white"
+               />{config.contact.whatsapp.number}
+            </a>
+
+            <a
+               href={config.contact.email.href}
+               class="flex flex-row items-center justify-center md:justify-start"
+            >
+               <Mail class="w-4 h-4 mr-2" />
+               {config.contact.email.address}
+            </a>
+
+            <p class="text-sm mt-8">{config.contact.businessHours}</p>
+
+            <div class="mt-8 flex justify-center md:justify-start">
+               <LanguageSwitcher variant="inline" />
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- Legal Footer -->
+   <div
+      class="max-w-6xl xl:container mx-auto flex flex-col md:flex-row items-center justify-center md:justify-between space-x-1 text-sm text-white border-t-1 border-t-neutral-700 py-8 px-4 md:px-6 lg:px-8"
+   >
+      <p
+         class="flex flex-col md:flex-row gap-1 justify-center md:justify-start text-center md:text-start mb-4 md:mb-0"
+      >
+         <span>{config.legal.companyName}</span>
+         <span>{config.legal.cnpj}</span>
+         <span>&copy; {new Date().getFullYear()}. {config.legal.copyright}</span
+         >
+      </p>
+      <a href={config.legal.privacyPolicy.href}
+         >{config.legal.privacyPolicy.text}</a
+      >
+   </div>
+</footer>
