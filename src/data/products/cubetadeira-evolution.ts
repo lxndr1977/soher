@@ -53,7 +53,7 @@ export const evolutionProductI18n: ProductI18nData = {
       'Produção de até 1.000 kg/h',
       'De 50 a 160 cortes por minuto',
     ],
-    videoId: '0el4I71Tim0',
+    videoId: 'ssJ9rHEWmEo',
     videoSectionTitle: 'Veja a Cubetadeira Evolution em ação e descubra como otimizar a sua produção',
     videoTitle: 'Cubetadeira Evolution',
     technicalTitle: 'Ficha Técnica',

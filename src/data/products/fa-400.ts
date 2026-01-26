@@ -98,7 +98,7 @@ export const fa400ProductI18n: ProductI18nData = {
      'Até 400 fatias por minuto',
      'Fatia duas peças simultaneamente',
     ],
-    videoId: '_5JlXitRy8g',
+    videoId: 'eZpSZPaZb9g',
     videoSectionTitle: 'Veja a FA-400 em ação e descubra como otimizar a sua produção',
     videoTitle: 'FA-400 em ação',
     technicalTitle: 'Ficha Técnica',

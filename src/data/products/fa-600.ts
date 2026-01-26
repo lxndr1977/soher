@@ -98,7 +98,7 @@ export const fa600ProductI18n: ProductI18nData = {
       'Até 600 fatias por minuto',
       'Fatia três peças simultaneamente',
     ],
-    videoId: 'luwGwm_f1wQ', 
+    videoId: 'Udax7zukVmY', 
     videoSectionTitle: 'Veja a FA-600 em ação e descubra como otimizar a sua produção',
     videoTitle: 'FA-600 em ação',
     technicalTitle: 'Ficha Técnica',
