@@ -133,7 +133,7 @@ export const fa600ProductI18n: ProductI18nData = {
       'Hasta 600 rebanadas por minuto',
       'Corta tres piezas simultáneamente',
     ],
-    videoId: 'luwGwm_f1wQ', 
+    videoId: 'Udax7zukVmY', 
     videoSectionTitle: 'Vea la FA-600 en acción y descubra cómo optimizar su producción',
     videoTitle: 'FA-600 en acción',
     technicalTitle: 'Ficha Técnica',

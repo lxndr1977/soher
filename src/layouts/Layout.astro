@@ -15,52 +15,52 @@ import PrivacyModal from "../components/PrivacyModal.astro";
 import WhatsappButton from "../components/WhatsappButton.astro";
 
 interface Props {
-   title?: string;
-   description?: string;
-   canonical?: string;
-   ogImage?: string;
-   keywords?: string;
-   structuredData?: object;
-   // Novo: permite override manual do idioma
-   lang?: SupportedLanguage;
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  keywords?: string;
+  structuredData?: object;
+  // Novo: permite override manual do idioma
+  lang?: SupportedLanguage;
 }
 
 const {
-   title,
-   description,
-   canonical,
-   ogImage,
-   keywords,
-   structuredData,
-   lang: langOverride,
+  title,
+  description,
+  canonical,
+  ogImage,
+  keywords,
+  structuredData,
+  lang: langOverride,
 } = Astro.props;
 
 // Detecta o idioma atual baseado na URL ou usa o override
 const currentLanguage: SupportedLanguage =
-   langOverride || getCurrentLanguage(Astro.url);
+  langOverride || getCurrentLanguage(Astro.url);
 
 // Mapeamento de idiomas para HTML lang attribute
 const htmlLangMap: Record<SupportedLanguage, string> = {
-   pt: "pt-BR",
-   es: "es-ES",
+  pt: "pt-BR",
+  es: "es-ES",
 };
 
 const htmlLang = htmlLangMap[currentLanguage];
 
 // Gera canonical URLs para hreflang
 function generateCanonicalUrl(lang: SupportedLanguage): string {
-   const baseUrl = Astro.site?.toString() || "https://soher.com.br";
-   let pathname = Astro.url.pathname;
+  const baseUrl = Astro.site?.toString() || "https://soher.com.br";
+  let pathname = Astro.url.pathname;
 
-   // Remove prefixo de idioma existente
-   pathname = pathname.replace(/^\/es/, "");
+  // Remove prefixo de idioma existente
+  pathname = pathname.replace(/^\/es/, "");
 
-   // Adiciona prefixo para espanhol
-   if (lang === "es") {
-      pathname = "/es" + pathname;
-   }
+  // Adiciona prefixo para espanhol
+  if (lang === "es") {
+    pathname = "/es" + pathname;
+  }
 
-   return `${baseUrl.replace(/\/$/, "")}${pathname}`;
+  return `${baseUrl.replace(/\/$/, "")}${pathname}`;
 }
 
 const canonicalPt = generateCanonicalUrl("pt");
@@ -69,64 +69,94 @@ const canonicalEs = generateCanonicalUrl("es");
 
 <!doctype html>
 <html lang={htmlLang}>
-   <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width" />
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      <meta name="generator" content={Astro.generator} />
-      <link rel="sitemap" href="/sitemap-index.xml" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-      <!-- Hreflang tags para SEO multilíngue -->
-      <link rel="alternate" hreflang="pt-BR" href={canonicalPt} />
-      <link rel="alternate" hreflang="es-ES" href={canonicalEs} />
-      <link rel="alternate" hreflang="x-default" href={canonicalPt} />
+    <!-- Hreflang tags para SEO multilíngue -->
+    <link rel="alternate" hreflang="pt-BR" href={canonicalPt} />
+    <link rel="alternate" hreflang="es-ES" href={canonicalEs} />
+    <link rel="alternate" hreflang="x-default" href={canonicalPt} />
 
-      <Seo
-         title={title}
-         description={description}
-         canonical={canonical ||
-            (currentLanguage === "es" ? canonicalEs : canonicalPt)}
-         ogImage={ogImage}
-         keywords={keywords}
-         structuredData={structuredData}
-      />
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical ||
+        (currentLanguage === "es" ? canonicalEs : canonicalPt)}
+      ogImage={ogImage}
+      keywords={keywords}
+      structuredData={structuredData}
+    />
 
-      <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-      <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-      <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
-   </head>
-   <body data-lang={currentLanguage}>
-      <Header />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
-      <div class="mt-[80px]">
-         <slot />
-      </div>
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-P6DJLFHX");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body data-lang={currentLanguage}>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-P6DJLFHX"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe></noscript
+    >
+    <!-- End Google Tag Manager (noscript) -->
 
-      <Footer />
+    <Header />
 
-      <PrivacyModal />
+    <div class="mt-[80px]">
+      <slot />
+    </div>
 
-      <WhatsappButton />
+    <Footer />
 
-      <script is:inline>
-         document.addEventListener("DOMContentLoaded", () => {
-            AOS.init({
-               disable: "mobile",
-            });
+    <PrivacyModal />
 
-            window.currentLanguage = document.body.dataset.lang;
-         });
-      </script>
-   </body>
+    <WhatsappButton />
+
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        AOS.init({
+          disable: "mobile",
+        });
+
+        window.currentLanguage = document.body.dataset.lang;
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "contato",
+        });
+      });
+    </script>
+  </body>
 </html>
 
 <style is:global>
-   html,
-   body {
-      margin: 0 !important;
-      padding: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-   }
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
 </style>

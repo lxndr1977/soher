@@ -134,7 +134,7 @@ export const fa400ProductI18n: ProductI18nData = {
      'Hasta 400 rebanadas por minuto',
      'Corta dos piezas simultáneamente',
     ],
-    videoId: '_5JlXitRy8g',
+    videoId: 'eZpSZPaZb9g',
     videoSectionTitle: 'Vea la FA-400 en acción y descubra cómo optimizar su producción',
     videoTitle: 'FA-400 en acción',
     technicalTitle: 'Ficha Técnica',

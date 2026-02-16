@@ -133,7 +133,7 @@ export const fa150ProductI18n: ProductI18nData = {
       'Hasta 150 cortes por minuto',
       'Corta dos piezas simultáneamente'
     ],
-    videoId: '60pGigagpb4',
+    videoId: '58MEw_Xnu9E',
     videoSectionTitle: 'Vea la FA-150 en acción y descubra cómo optimizar su producción',
     videoTitle: 'FA-150 en acción - Testimonios',
     technicalTitle: 'Ficha Técnica',
