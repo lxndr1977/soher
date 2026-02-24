@@ -20,6 +20,7 @@ import imgLaminas from "../assets/images/laminas.png";
 import FeaturedProductsHome from "../components/FeaturedProductsHome.astro";
 import { getFeaturedProducts } from "../utils/featuredProducts";
 import { getFeaturedProductsI18n } from "../data/products";
+import NewHero from "../components/NewHero.astro";
 
 // Carrega os dados dos produtos que você quer exibir
 const featuredProducts = getFeaturedProductsI18n([
@@ -31,6 +32,7 @@ const featuredProducts = getFeaturedProductsI18n([
 ---
 
 <Layout title="Soher Máquinas | Fatiadoras Industriais">
+
    <Hero
       title="Fatiadoras Industriais de Alta Performance"
       subtitle="As fatiadoras industriais da Soher Máquinas garantem cortes uniformes, maior aproveitamento e produtividade para o seu negócio."

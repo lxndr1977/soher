@@ -20,8 +20,6 @@ const allProducts: ProductI18nData[] = [
   fa600ProductI18n
 ];
 
-console.log('🔍 Products loaded:', allProducts.map(p => ({ pt: p.pt.slug, es: p.es.slug })));
-
 /**
  * Mapeamento de slugs entre idiomas
  */

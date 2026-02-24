@@ -1,0 +1,126 @@
+---
+import {
+  Calculator,
+  Settings,
+  Mic,
+  Smartphone,
+  RefreshCw,
+  MapPin,
+  MessageSquare,
+  Video,
+  BarChart3,
+  Cloud,
+} from "@lucide/astro";
+
+const features = [
+  {
+    icon: Calculator,
+    title: "Contagens de fatias",
+    description: "Controle preciso do número de fatias e modo de trabalho",
+  },
+  {
+    icon: Settings,
+    title: "Gestão de periféricos",
+    description: "Gerenciamento completo de dispositivos conectados",
+  },
+  {
+    icon: Mic,
+    title: "Comandos de voz",
+    description: "Execute comandos de corte usando controle por voz",
+  },
+  {
+    icon: Smartphone,
+    title: "Controle via app",
+    description: "Controle e bloqueio total através do aplicativo",
+  },
+  {
+    icon: RefreshCw,
+    title: "Atualização remota",
+    description: "Atualizações de software sem interromper operações",
+  },
+  {
+    icon: MapPin,
+    title: "Geolocalização",
+    description: "Rastreamento em tempo real da localização das máquinas",
+  },
+  {
+    icon: MessageSquare,
+    title: "Mensagens",
+    description: "Envio e recebimento de mensagens instantâneas",
+  },
+  {
+    icon: Video,
+    title: "Videochamada",
+    description: "Suporte visual direto do painel da máquina",
+  },
+  {
+    icon: BarChart3,
+    title: "Dados de produção",
+    description: "Informações em tempo real no painel da máquina",
+  },
+  {
+    icon: Cloud,
+    title: "Armazenamento em nuvem",
+    description: "Backup automático de todos os dados de operação",
+  },
+];
+---
+
+<section class="bg-neutral-900 py-16 md:py-24">
+  <div class="container mx-auto px-4 md:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div
+      class="text-center mb-12 md:mb-16 animate-fade-up"
+      data-aos="fade-up"
+      data-aos-duration="600"
+    >
+      <h2
+        class="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-4"
+      >
+        Tecnologia de última geração
+      </h2>
+      <p class="text-lg text-neutral-200 max-w-3xl mx-auto leading-relaxed">
+        Controle total das suas operações com recursos avançados de automação e
+        conectividade
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div
+      class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12"
+      data-aos="fade-up"
+      data-aos-duration="500"
+    >
+      {
+        features.map((feature, index) => {
+          const Icon = feature.icon;
+          return (
+            <div class="feature-card bg-neutral-800 rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="bg-red-600 w-14 h-14 rounded-lg flex items-center justify-center mb-4">
+                <Icon class="w-6 h-6 text-white" />
+              </div>
+              <h3 class="text-white font-medium mb-2">{feature.title}</h3>
+              <p class="text-sm text-neutral-200 leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <!-- Bottom Highlight -->
+    <div
+      class="border-t border-neutral-800 pt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left"
+    >
+      <Smartphone class="w-6 h-6 text-red-600 shrink-0" />
+      <p class="text-white text-base">
+        Gerencie todas as funcionalidades das suas fatiadoras diretamente do seu
+        celular -
+        <span class="text-white font-medium"
+          >em qualquer lugar, a qualquer momento.</span
+        >
+      </p>
+    </div>
+  </div>
+</section>

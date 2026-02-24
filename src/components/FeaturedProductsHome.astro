@@ -9,8 +9,8 @@ import { SquareCheck } from "@lucide/astro";
 import BrandIcon from "./BrandIcon.astro"; // Adicionei o import que faltava
 
 interface Props {
-   productI18n: ProductI18nData[];
-   className?: string;
+  productI18n: ProductI18nData[];
+  className?: string;
 }
 
 const { productI18n, className = "" } = Astro.props;
@@ -18,82 +18,85 @@ const currentLanguage = getCurrentLanguage(Astro.url);
 ---
 
 <section class={`py-20 bg-zinc-100 ${className}`}>
-   <div class="max-w-6xl xl:container mx-auto px-4 md:px-6 lg:px-8">
-      {
-         productI18n.map((productData, index) => {
-            const product = productData[currentLanguage] || productData.pt;
-            if (!product) return null;
+  <div class="max-w-6xl xl:container mx-auto px-4 md:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center md:text-left md:flex-1 mb-12">
+      <h2 class="mb-4 text-4xl font-medium text-balance text-center">
+        Conheça nossas fatiadoras industriais
+      </h2>
+      <p class="text-lg leading-relaxed text-center">
+        Descubra a fatiadora industrial ideal para atender às necessidades do seu negócio, garantindo cortes precisos,  produtividade e controle da operação.
+      </p>
+    </div>
 
-            const {
-               homeTitle,
-               homeFeatures,
-               image,
-               imageAlt,
-               slug,
-               ctaUrl,
-               ctaText,
-            } = product;
+    {
+      productI18n.map((productData, index) => {
+        const product = productData[currentLanguage] || productData.pt;
+        if (!product) return null;
 
-            const isEven = index % 2 === 0;
+        const {
+          homeTitle,
+          homeFeatures,
+          image,
+          imageAlt,
+          slug,
+          ctaUrl,
+          ctaText,
+        } = product;
 
-            return (
-               <div
-                  class={`flex flex-col md:flex-row items-center gap-10 md:gap-20 mb-24 last:mb-0 ${isEven ? "" : "md:flex-row-reverse"}`}
-               >
-                  <div class="flex-1" data-aos="fade-up">
-                     <a href={`/produtos/${slug}`}>
-                        <Image
-                           src={image}
-                           alt={imageAlt}
-                           class="w-full h-auto"
-                        />
-                     </a>
-                  </div>
+        const isEven = index % 2 === 0;
 
-                  <div class="flex-1" data-aos="fade-up" data-aos-delay="100">
-                     {/* Use as variáveis corretas aqui */}
-                     <h2 class="mb-4 text-3xl xl:text-4xl font-medium text-balance">
-                        {homeTitle}
-                     </h2>
-                   
-                     {/* Renderize a lista de características da home */}
-                     <ul class="space-y-3 mb-8">
-                        {homeFeatures.map((feature) => (
-                           <li class="flex items-start gap-2">
-                              <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
-                              <span>{feature}</span>
-                           </li>
-                        ))}
-                     </ul>
-                     <div class="flex flex-col md:flex-row items-center gap-6">
-                        <a
-                           href={ctaUrl}
-                           class="js-contact-button inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition-colors"
-                        >
-                           <BrandIcon
-                              name="whatsapp"
-                              class="w-5 h-5 mr-2 text-white fill-white"
-                           />
+        return (
+          <div
+            class={`flex flex-col md:flex-row items-center gap-10 md:gap-20 mb-24 last:mb-0 ${isEven ? "" : "md:flex-row-reverse"}`}
+          >
+            <div class="flex-1" data-aos="fade-up">
+              <a href={`/produtos/${slug}`}>
+                <Image src={image} alt={imageAlt} class="w-full h-auto" />
+              </a>
+            </div>
 
-                           {ctaText}
-                        </a>
-                        <a
-                           href={
-                              currentLanguage === "es"
-                                 ? `/es/productos/${slug}`
-                                 : `/produtos/${slug}`
-                           }
-                           class="flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3 rounded-md border border-red-600 text-red-600 hover:border-red-700 hover:text-red-700 font-medium "
-                        >
-                           {currentLanguage === "es"
-                              ? 'Ver detalles'
-                              : 'Ver detalhes'}
-                        </a>
-                     </div>
-                  </div>
-               </div>
-            );
-         })
-      }
-   </div>
+            <div class="flex-1" data-aos="fade-up" data-aos-delay="100">
+              {/* Use as variáveis corretas aqui */}
+              <h2 class="mb-4 text-3xl xl:text-4xl font-medium text-balance">
+                {homeTitle}
+              </h2>
+
+              {/* Renderize a lista de características da home */}
+              <ul class="space-y-3 mb-8">
+                {homeFeatures.map((feature) => (
+                  <li class="flex items-start gap-2">
+                    <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-col md:flex-row items-center gap-6">
+                <a
+                  href={ctaUrl}
+                  class="js-contact-button inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition-colors"
+                >
+                  <BrandIcon
+                    name="whatsapp"
+                    class="w-5 h-5 mr-2 text-white fill-white"
+                  />
+
+                  {ctaText}
+                </a>
+                <a
+                  href={
+                    currentLanguage === "es"
+                      ? `/es/productos/${slug}`
+                      : `/produtos/${slug}`
+                  }
+                  class="flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3 rounded-md border border-red-600 text-red-600 hover:border-red-700 hover:text-red-700 font-medium "
+                >
+                  {currentLanguage === "es" ? "Ver detalles" : "Ver detalhes"}
+                </a>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
 </section>

@@ -1,0 +1,215 @@
+---
+import Image from "astro/components/Image.astro";
+
+import BrandIcon from './BrandIcon.astro';
+
+// HeroSection.astro
+// Converte HeroSection + HeroCarousel em um único componente Astro
+// Tailwind CSS v4 + JS puro (sem React, sem dependências externas)
+
+
+import img1 from "../assets/images/fa-150-v2.png";
+import img2 from "../assets/images/fa-400-v2.png";
+import img3 from "../assets/images/fa-600-v2.png";
+import img4 from "../assets/images/cubetadeira-evolution-v2.png";
+
+
+const slides = [
+  {
+    src: img1,
+    alt: "Fatiadora industrial Soher de alta performance",
+  },
+  {
+    src: img2,
+    alt: "Fatiadora industrial Soher em operação",
+  },
+  {
+    src: img3,
+    alt: "Fatiadora industrial Soher com painel IoT",
+  },  
+  {
+    src: img4,
+    alt: "Cubetadeira Soher Evolution com tecnologia IoT",
+  },
+];
+---
+
+<section class="relative overflow-hidden bg-[linear-gradient(225deg,_#ffffff_0%,_#e5e5e5_35%,_#a3a3a3_65%,_#ffffff_100%)]">
+  <!-- Overlay claro semitransparente -->
+  <div class="absolute inset-0 bg-white/80 backdrop-blur-[2px]" aria-hidden="true"></div>
+
+  <!-- Dot pattern -->
+  <div
+    class="absolute inset-0 opacity-[0.4] pointer-events-none"
+    style="background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.1) 1px, transparent 0); background-size: 32px 32px;"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative container mx-auto px-4 md:px-6 lg:px-8 py-16 lg:py-24">
+  <div class="flex flex-col items-start gap-12 lg:flex-row lg:items-center lg:gap-20">
+
+      <!-- Coluna 1: Copy -->
+      <div class="flex flex-col lg:w-2/5">
+
+        <!-- Headline -->
+        <h1 class="text-4xl font-medium leading-[1.1] tracking-tight text-neutral-900 lg:text-5xl xl:text-[3.5rem] text-balance" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+          Fatiadoras industriais
+          <span class="text-red-600">de alta performance</span>
+        </h1>
+
+        <!-- Supporting copy -->
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-neutral-900 lg:text-lg text-balance" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+          As fatiadoras industriais da Soher Máquinas possuem tecnologia que reduzem
+          desperdício, aumentam a produtividade e dão controle total da
+          sua operação na palma da mão.
+        </p>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+          <a
+            href="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
+            class="js-contact-button group inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-8 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 transition-colors hover:bg-red-700"
+          >
+            <BrandIcon name="whatsapp" class="w-4 h-4 mr-2 text-white fill-white" />
+            Fale com um vendedor
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Carousel + Pills -->
+      <div class="relative w-full lg:w-3/5" data-aos="fade-left" data-aos-duration="600">
+
+        <!-- Carousel -->
+        <div
+          id="hero-carousel"
+          class="relative w-full overflow-hidden rounded-md aspect-[4/3]"
+          role="region"
+          aria-label="Galeria de produtos"
+        >
+          <!-- Slides -->
+          {slides.map((slide, index) => (
+            <div
+              class="absolute inset-0 transition-opacity duration-700 ease-in-out"
+              style={`opacity: ${index === 0 ? 1 : 0};`}
+              data-slide={index}
+              role="img"
+              aria-label={slide.alt}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+                class="h-full w-full object-contain"
+              />
+            </div>
+          ))}
+
+          <!-- Seta esquerda -->
+          <button
+            id="carousel-prev"
+            class="absolute left-4 top-1/2 -translate-y-1/2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-md bg-white/80 text-neutral-900 backdrop-blur-sm transition-colors hover:bg-white"
+            aria-label="Imagem anterior"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+
+          <!-- Seta direita -->
+          <button
+            id="carousel-next"
+            class="absolute right-4 top-1/2 -translate-y-1/2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-md bg-white/80 text-neutral-900 backdrop-blur-sm transition-colors hover:bg-white"
+            aria-label="Próxima imagem"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+
+        </div>
+        <!-- Dots (below the carousel) -->
+        <div class="mt-6 flex justify-center gap-2" role="tablist" aria-label="Navegação do carrossel">
+          {slides.map((_, index) => (
+            <button
+              class="h-2 rounded-full transition-all duration-300 cursor-pointer"
+              style={`width: ${index === 0 ? "2rem" : "0.5rem"}; background-color: ${index === 0 ? "var(--color-red-600)" : "var(--color-red-200)"};`}
+              data-dot={index}
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-label={`Ir para imagem ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ─── Carousel em JS puro ───────────────────────────────────────────────────
+  (function () {
+    const TOTAL = document.querySelectorAll("[data-slide]").length;
+    const INTERVAL_MS = 5000;
+
+    let current = 0;
+    let timer = null;
+
+    const slides = document.querySelectorAll("[data-slide]");
+    const dots   = document.querySelectorAll("[data-dot]");
+    const btnPrev = document.getElementById("carousel-prev");
+    const btnNext = document.getElementById("carousel-next");
+    const carousel = document.getElementById("hero-carousel");
+
+    function goTo(index: number) {
+      // Desativa slide/dot atual
+      slides[current].style.opacity = "0";
+      dots[current].style.width = "0.5rem";
+      dots[current].style.backgroundColor = "var(--color-red-200)";
+      dots[current].setAttribute("aria-selected", "false");
+
+      // Ativa novo slide/dot
+      current = (index + TOTAL) % TOTAL;
+      slides[current].style.opacity = "1";
+      dots[current].style.width = "2rem";
+      dots[current].style.backgroundColor = "var(--color-red-600)";
+      dots[current].setAttribute("aria-selected", "true");
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(next, INTERVAL_MS);
+    }
+
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      startTimer();
+    }
+
+    // Botões de navegação
+    btnNext?.addEventListener("click", () => { next(); resetTimer(); });
+    btnPrev?.addEventListener("click", () => { prev(); resetTimer(); });
+
+    // Dots
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goTo(Number(dot.dataset.dot));
+        resetTimer();
+      });
+    });
+
+    // Pausa no hover (UX)
+    carousel?.addEventListener("mouseenter", () => { if (timer) { clearInterval(timer); timer = null; } });
+    carousel?.addEventListener("mouseleave", startTimer);
+
+    // Suporte a teclado (acessibilidade)
+    carousel?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft")  { prev(); resetTimer(); }
+      if (e.key === "ArrowRight") { next(); resetTimer(); }
+    });
+
+    startTimer();
+  })();
+</script>
