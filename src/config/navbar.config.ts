@@ -24,7 +24,7 @@ export interface NavbarConfig {
 // Configuração em português (padrão)
 export const navbarConfigPt: NavbarConfig = {
   logo: {
-    src: `${import.meta.env.BASE_URL}logo-soher-maquinas.svg?v=2`,
+    src: `${import.meta.env.BASE_URL}logo-soher.png`,
     alt: "Logo",
     href: `${import.meta.env.BASE_URL}`,
   },
@@ -74,7 +74,7 @@ export const navbarConfigPt: NavbarConfig = {
 // Configuração em espanhol
 export const navbarConfigEs: NavbarConfig = {
   logo: {
-    src: `${import.meta.env.BASE_URL}logo-soher-maquinas.svg?v=2`,
+    src: `${import.meta.env.BASE_URL}logo-soher.png`,
     alt: "Logo",
     href: `${import.meta.env.BASE_URL}es/`,
   },

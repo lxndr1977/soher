@@ -21,10 +21,12 @@ const currentLanguage = getCurrentLanguage(Astro.url);
   <div class="max-w-6xl xl:container mx-auto px-4 md:px-6 lg:px-8">
     <div class="max-w-3xl mx-auto text-center md:text-left md:flex-1 mb-12">
       <h2 class="mb-4 text-4xl font-medium text-balance text-center">
-        Conheça nossas fatiadoras industriais
+        {currentLanguage === 'es' ? 'Conozca nuestras cortadoras industriales' : 'Conheça nossas fatiadoras industriais'}
       </h2>
       <p class="text-lg leading-relaxed text-center">
-        Descubra a fatiadora industrial ideal para atender às necessidades do seu negócio, garantindo cortes precisos,  produtividade e controle da operação.
+        {currentLanguage === 'es'
+          ? 'Descubra la cortadora industrial ideal para satisfacer las necesidades de su negocio, garantizando cortes precisos, productividad y control de la operación.'
+          : 'Descubra a fatiadora industrial ideal para atender às necessidades do seu negócio, garantindo cortes precisos,  produtividade e controle da operação.'}
       </p>
     </div>
 

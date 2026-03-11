@@ -11,59 +11,120 @@ import {
   BarChart3,
   Cloud,
 } from "@lucide/astro";
+interface Props {
+  lang?: 'pt' | 'es';
+}
 
-const features = [
-  {
-    icon: Calculator,
-    title: "Contagens de fatias",
-    description: "Controle preciso do número de fatias e modo de trabalho",
-  },
-  {
-    icon: Settings,
-    title: "Gestão de periféricos",
-    description: "Gerenciamento completo de dispositivos conectados",
-  },
-  {
-    icon: Mic,
-    title: "Comandos de voz",
-    description: "Execute comandos de corte usando controle por voz",
-  },
-  {
-    icon: Smartphone,
-    title: "Controle via app",
-    description: "Controle e bloqueio total através do aplicativo",
-  },
-  {
-    icon: RefreshCw,
-    title: "Atualização remota",
-    description: "Atualizações de software sem interromper operações",
-  },
-  {
-    icon: MapPin,
-    title: "Geolocalização",
-    description: "Rastreamento em tempo real da localização das máquinas",
-  },
-  {
-    icon: MessageSquare,
-    title: "Mensagens",
-    description: "Envio e recebimento de mensagens instantâneas",
-  },
-  {
-    icon: Video,
-    title: "Videochamada",
-    description: "Suporte visual direto do painel da máquina",
-  },
-  {
-    icon: BarChart3,
-    title: "Dados de produção",
-    description: "Informações em tempo real no painel da máquina",
-  },
-  {
-    icon: Cloud,
-    title: "Armazenamento em nuvem",
-    description: "Backup automático de todos os dados de operação",
-  },
-];
+const { lang = 'pt' } = Astro.props as Props;
+
+const FEATURES = {
+  pt: [
+    {
+      icon: Calculator,
+      title: "Contagens de fatias",
+      description: "Controle preciso do número de fatias e modo de trabalho",
+    },
+    {
+      icon: Settings,
+      title: "Gestão de periféricos",
+      description: "Gerenciamento completo de dispositivos conectados",
+    },
+    {
+      icon: Mic,
+      title: "Comandos de voz",
+      description: "Execute comandos de corte usando controle por voz",
+    },
+    {
+      icon: Smartphone,
+      title: "Controle via app",
+      description: "Controle e bloqueio total através do aplicativo",
+    },
+    {
+      icon: RefreshCw,
+      title: "Atualização remota",
+      description: "Atualizações de software sem interromper operações",
+    },
+    {
+      icon: MapPin,
+      title: "Geolocalização",
+      description: "Rastreamento em tempo real da localização das máquinas",
+    },
+    {
+      icon: MessageSquare,
+      title: "Mensagens",
+      description: "Envio e recebimento de mensagens instantâneas",
+    },
+    {
+      icon: Video,
+      title: "Videochamada",
+      description: "Suporte visual direto do painel da máquina",
+    },
+    {
+      icon: BarChart3,
+      title: "Dados de produção",
+      description: "Informações em tempo real no painel da máquina",
+    },
+    {
+      icon: Cloud,
+      title: "Armazenamento em nuvem",
+      description: "Backup automático de todos os dados de operação",
+    },
+  ],
+  es: [
+    {
+      icon: Calculator,
+      title: "Conteo de lonchas",
+      description: "Control preciso del número de lonchas y modo de trabajo",
+    },
+    {
+      icon: Settings,
+      title: "Gestión de periféricos",
+      description: "Gestión completa de dispositivos conectados",
+    },
+    {
+      icon: Mic,
+      title: "Comandos de voz",
+      description: "Ejecute comandos de corte mediante control por voz",
+    },
+    {
+      icon: Smartphone,
+      title: "Control vía app",
+      description: "Control y bloqueo total a través de la aplicación",
+    },
+    {
+      icon: RefreshCw,
+      title: "Actualización remota",
+      description: "Actualizaciones de software sin interrumpir operaciones",
+    },
+    {
+      icon: MapPin,
+      title: "Geolocalización",
+      description: "Seguimiento en tiempo real de la ubicación de las máquinas",
+    },
+    {
+      icon: MessageSquare,
+      title: "Mensajes",
+      description: "Envío y recepción de mensajes instantáneos",
+    },
+    {
+      icon: Video,
+      title: "Videollamada",
+      description: "Soporte visual directo desde el panel de la máquina",
+    },
+    {
+      icon: BarChart3,
+      title: "Datos de producción",
+      description: "Información en tiempo real en el panel de la máquina",
+    },
+    {
+      icon: Cloud,
+      title: "Almacenamiento en la nube",
+      description: "Copia de seguridad automática de todos los datos de operación",
+    },
+  ],
+}[lang];
+
+const features = FEATURES;
 ---
 
 <section class="bg-neutral-900 py-16 md:py-24">
@@ -77,11 +138,10 @@ const features = [
       <h2
         class="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-4"
       >
-        Tecnologia de última geração
+        {lang === 'es' ? 'Tecnología de vanguardia' : 'Tecnologia de última geração'}
       </h2>
       <p class="text-lg text-neutral-200 max-w-3xl mx-auto leading-relaxed">
-        Controle total das suas operações com recursos avançados de automação e
-        conectividade
+        {lang === 'es' ? 'Control total de sus operaciones con funciones avanzadas de automatización y conectividad' : 'Controle total das suas operações com recursos avançados de automação e conectividade'}
       </p>
     </div>
 
@@ -111,15 +171,15 @@ const features = [
 
     <!-- Bottom Highlight -->
     <div
-      class="border-t border-neutral-800 pt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left"
+      class="rounded-2xl bg-red-600 px-8 py-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left"
     >
-      <Smartphone class="w-6 h-6 text-red-600 shrink-0" />
-      <p class="text-white text-base">
-        Gerencie todas as funcionalidades das suas fatiadoras diretamente do seu
-        celular -
-        <span class="text-white font-medium"
-          >em qualquer lugar, a qualquer momento.</span
-        >
+      <Smartphone class="w-6 h-6 text-white shrink-0" />
+      <p class="text-white text-lg lg:text-xl">
+        {lang === 'es' ? 'Administre todas las funciones de sus cortadoras directamente desde su teléfono' : 'Gerencie todas as funcionalidades das suas fatiadoras diretamente do seu celular'}
+        -
+        <span class="text-white font-medium">
+          {lang === 'es' ? 'en cualquier lugar, en cualquier momento.' : 'em qualquer lugar, a qualquer momento.'}
+        </span>
       </p>
     </div>
   </div>

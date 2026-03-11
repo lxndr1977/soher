@@ -3,35 +3,53 @@ import Image from "astro/components/Image.astro";
 
 import BrandIcon from './BrandIcon.astro';
 
-// HeroSection.astro
-// Converte HeroSection + HeroCarousel em um único componente Astro
-// Tailwind CSS v4 + JS puro (sem React, sem dependências externas)
+// Aceita prop `lang` para alternar strings entre `pt` e `es`.
+interface Props {
+  lang?: 'pt' | 'es';
+}
 
+const { lang = 'pt' } = Astro.props as Props;
 
 import img1 from "../assets/images/fa-150-v2.png";
 import img2 from "../assets/images/fa-400-v2.png";
 import img3 from "../assets/images/fa-600-v2.png";
 import img4 from "../assets/images/cubetadeira-evolution-v2.png";
 
-
 const slides = [
   {
     src: img1,
-    alt: "Fatiadora industrial Soher de alta performance",
+    alt: lang === 'es' ? "Cortadora industrial Soher de alto rendimiento" : "Fatiadora industrial Soher de alta performance",
   },
   {
     src: img2,
-    alt: "Fatiadora industrial Soher em operação",
+    alt: lang === 'es' ? "Cortadora industrial Soher en operación" : "Fatiadora industrial Soher em operação",
   },
   {
     src: img3,
-    alt: "Fatiadora industrial Soher com painel IoT",
+    alt: lang === 'es' ? "Cortadora industrial Soher con panel IoT" : "Fatiadora industrial Soher com painel IoT",
   },  
   {
     src: img4,
-    alt: "Cubetadeira Soher Evolution com tecnologia IoT",
+    alt: lang === 'es' ? "Cortadora Cubeteadora Soher Evolution con tecnología IoT" : "Cubetadeira Soher Evolution com tecnologia IoT",
   },
 ];
+
+const copy = {
+  pt: {
+    titleBefore: 'Fatiadoras industriais',
+    titleHighlight: 'de alta performance',
+    paragraph: 'As fatiadoras industriais da Soher Máquinas possuem tecnologia que reduzem\n          desperdício, aumentam a produtividade e dão controle total da\n          sua operação na palma da mão.',
+    ctaText: 'Fale com um vendedor',
+    ctaUrl: 'https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas.'
+  },
+  es: {
+    titleBefore: 'Cortadoras industriales',
+    titleHighlight: 'de alto rendimiento',
+    paragraph: 'Las cortadoras industriales de Soher Máquinas tienen tecnología que reduce el desperdicio, aumenta la productividad y ofrece control total de su operación en la palma de su mano.',
+    ctaText: 'Hablar con un vendedor',
+    ctaUrl: 'https://wa.me/5551999833922?text=Hola!%20Quisiera%20informaci%C3%B3n%20sobre%20los%20productos%20de%20Soher%20M%C3%A1quinas.'
+  }
+}[lang];
 ---
 
 <section class="relative overflow-hidden bg-[linear-gradient(225deg,_#ffffff_0%,_#e5e5e5_35%,_#a3a3a3_65%,_#ffffff_100%)]">
@@ -46,6 +64,9 @@ const slides = [
   ></div>
 
   <div class="relative container mx-auto px-4 md:px-6 lg:px-8 py-16 lg:py-24">
+
+<img src={lang === 'es' ? '../soher-incomparable.svg' : '/soher-incomparavel.svg'} alt={lang === 'es' ? 'Soher Máquinas - Incomparable' : 'Soher Máquinas - Incomparável'} class="relative lg:absolute lg:top-8 lg:left-8 w-auto h-8 mb-6 lg:mb-0 z-10" data-aos="fade-up" data-aos-duration="600" data-aos-delay="50" />
+
   <div class="flex flex-col items-start gap-12 lg:flex-row lg:items-center lg:gap-20">
 
       <!-- Coluna 1: Copy -->
@@ -53,25 +74,23 @@ const slides = [
 
         <!-- Headline -->
         <h1 class="text-4xl font-medium leading-[1.1] tracking-tight text-neutral-900 lg:text-5xl xl:text-[3.5rem] text-balance" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
-          Fatiadoras industriais
-          <span class="text-red-600">de alta performance</span>
+          {copy.titleBefore}
+          <span class="text-red-600">{copy.titleHighlight}</span>
         </h1>
 
         <!-- Supporting copy -->
         <p class="mt-5 max-w-lg text-base leading-relaxed text-neutral-900 lg:text-lg text-balance" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
-          As fatiadoras industriais da Soher Máquinas possuem tecnologia que reduzem
-          desperdício, aumentam a produtividade e dão controle total da
-          sua operação na palma da mão.
+          {copy.paragraph}
         </p>
 
         <!-- CTAs -->
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
           <a
-            href="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
+            href={copy.ctaUrl}
             class="js-contact-button group inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-8 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 transition-colors hover:bg-red-700"
           >
             <BrandIcon name="whatsapp" class="w-4 h-4 mr-2 text-white fill-white" />
-            Fale com um vendedor
+            {copy.ctaText}
           </a>
         </div>
       </div>

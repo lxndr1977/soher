@@ -4,13 +4,14 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import LiteYoutubeEmbed from "../components/LiteYoutubeEmbed.astro";
+import FeaturesSection from "../components/home/FeaturesSection.astro";
 
 import {
-   SquareCheck,
-   CircleCheck,
-   Cpu,
-   Scissors,
-   Headphones,
+  SquareCheck,
+  CircleCheck,
+  Cpu,
+  Scissors,
+  Headphones,
 } from "@lucide/astro";
 
 import BrandIcon from "../components/BrandIcon.astro";
@@ -24,267 +25,271 @@ import NewHero from "../components/NewHero.astro";
 
 // Carrega os dados dos produtos que você quer exibir
 const featuredProducts = getFeaturedProductsI18n([
-   "fa-150",
-   "fa-400",
-   "fa-600",
-   "cubetadeira-evolution",
+  "fa-150",
+  "fa-400",
+  "fa-600",
+  "cubetadeira-evolution",
 ]);
 ---
 
 <Layout title="Soher Máquinas | Fatiadoras Industriais">
+  <NewHero />
 
-   <Hero
-      title="Fatiadoras Industriais de Alta Performance"
-      subtitle="As fatiadoras industriais da Soher Máquinas garantem cortes uniformes, maior aproveitamento e produtividade para o seu negócio."
-      buttonText="Fale com um vendedor"
-      buttonUrl="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
-   />
+  <FeaturesSection />
+  <!-- <FeaturedProductsHome products={specificProducts} /> -->
 
-   <section
-      class="relative max-w-2xl xl:max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-32 text-center"
-   >
-      <h2 class="text-2xl xl:text-3xl mb-4 text-balance">
-         Com 35 anos de experiência no mercado, a Soher Máquinas se dedica ao
-         desenvolvimento e fabricação de fatiadoras industriais de frios,
-         queijos e embutidos.
+  <section class="bg-red-600 text-white">
+    <div
+      class="relative max-w-2xl xl:max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-28 text-center"
+    >
+      <h2 class="text-2xl xl:text-3xl  text-balance">
+        Com 35 anos de experiência no mercado, a Soher Máquinas se dedica ao
+        desenvolvimento e fabricação de fatiadoras industriais de frios, queijos
+        e embutidos.
       </h2>
-   </section>
+    </div>
+  </section>
 
-   <section
-      class="relative max-w-7xl xl:container mx-auto px-4 md:px-6 lg:px-8 pb-32"
-   >
-      <div class="grid grid-cols md:grid-cols-4 gap-20 text-center">
-         <div data-aos="fade-up" data-aos-duration="600">
-            <CircleCheck class="w-8 h-8 mx-auto text-red-600 mb-3" />
-            <h3 class="text-lg font-medium mb-1 text-red-600">
-               Qualidade Comprovada
-            </h3>
-            <p class="text-neutral-950 leading-relaxed">
-               Máquinas projetadas para alta performance, precisão e
-               durabilidade
-            </p>
-         </div>
+  <FeaturedProductsHome productI18n={featuredProducts} />
 
-         <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
-            <Cpu class="w-8 h-8 mx-auto text-red-600 mb-3" />
+  <Hero
+    title="Fatiadoras Industriais de Alta Performance"
+    subtitle="As fatiadoras industriais da Soher Máquinas garantem cortes uniformes, maior aproveitamento e produtividade para o seu negócio."
+    buttonText="Fale com um vendedor"
+    buttonUrl="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
+  />
+  
 
-            <h3 class="text-lg font-medium mb-1 text-red-600">
-               Tecnologia Nacional
-            </h3>
-            <p class="text-neutral-950 leading-relaxed">
-               Máquinas com soluções inovadoras criadas e produzidas no Brasil
-            </p>
-         </div>
+  <section class="bg-neutral-100">
 
-         <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
-            <Scissors class="w-8 h-8 mx-auto text-red-600 mb-3" />
-
-            <h3 class="text-lg font-medium mb-1 text-red-600">
-               Eficiência no corte
-            </h3>
-            <p class="text-neutral-950 leading-relaxed">
-               Precisão que garante melhor aproveitamento e padronização
-            </p>
-         </div>
-
-         <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
-            <Headphones class="w-8 h-8 mx-auto text-red-600 mb-3" />
-
-            <h3 class="text-lg font-medium mb-1 text-red-600">
-               Suporte Técnico
-            </h3>
-            <p class="text-neutral-950 leading-relaxed">
-               Suporte técnico especializado sempre que a sua empresa precisar
-            </p>
-         </div>
+  <div
+    class="relative max-w-7xl xl:container mx-auto px-4 md:px-6 lg:px-8 py-24"
+  >
+    <div class="grid grid-cols md:grid-cols-4 gap-20 text-center">
+      <div data-aos="fade-up" data-aos-duration="600">
+        <CircleCheck class="w-8 h-8 mx-auto text-red-600 mb-3" />
+        <h3 class="text-lg font-medium mb-1 text-red-600">
+          Qualidade Comprovada
+        </h3>
+        <p class="text-neutral-950 leading-relaxed">
+          Máquinas projetadas para alta performance, precisão e durabilidade
+        </p>
       </div>
-   </section>
 
-   <!-- <FeaturedProductsHome products={specificProducts} /> -->
+      <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+        <Cpu class="w-8 h-8 mx-auto text-red-600 mb-3" />
 
-   <FeaturedProductsHome productI18n={featuredProducts} />
-
-   <section class="bg-white">
-      <div class="container mx-auto px-4 md:px-6 lg:px-8 py-32 bg-white">
-         <div class="max-w-3xl">
-            <h2
-               class="mb-6 text-3xl text-balance"
-               data-aos="fade-in"
-               data-aos-duration="900"
-            >
-               Nossas fatiadoras são desenvolvidas para atender diferentes
-               demandas do mercado alimentício, garantindo eficiência, qualidade
-               e produtividade
-            </h2>
-
-            <p class="mb-12 text-base xl:text-lg leading-relaxed">
-               As fatiadoras da Soher Máquinas são a escolha ideal para quem
-               busca precisão e resultados nos segmentos de:
-            </p>
-         </div>
-
-         <div class="grid grid-cols-1 md:grid-cols-3">
-            <div class="border-t border-b border-neutral-200 px-6 py-12">
-               <h3 class="text-lg font-medium mb-3 text-red-600">
-                  Supermercados
-               </h3>
-               <p>
-                  Mais agilidade e cortes padronizados que valorizam o produto
-                  na gôndola.
-               </p>
-            </div>
-            <div
-               class="border-t border-b md:border-l md:border-r border-neutral-200 px-6 py-12"
-            >
-               <h3 class="text-lg font-medium mb-3 text-red-600">Laticínios</h3>
-               <p>
-                  Precisão no corte, garantindo melhor aproveitamento e redução
-                  de perdas.
-               </p>
-            </div>
-            <div class="border-t border-b border-neutral-200 px-6 py-12">
-               <h3 class="text-lg font-medium mb-3 text-red-600">
-                  Frigoríficos
-               </h3>
-               <p>
-                  Robustez e alto desempenho para suportar grandes volumes de
-                  produção diária.
-               </p>
-            </div>
-         </div>
+        <h3 class="text-lg font-medium mb-1 text-red-600">
+          Tecnologia Nacional
+        </h3>
+        <p class="text-neutral-950 leading-relaxed">
+          Máquinas com soluções inovadoras criadas e produzidas no Brasil
+        </p>
       </div>
-   </section>
 
-   <section>
-      <div class="container mx-auto px-4 md:px-6 lg:px-8 pb-32 bg-white">
-         <div class="flex flex-col md:flex-row gap-10 md:gap-20 items-center">
-            <div class="flex-1">
-               <Image
-                  src={imgLaminas}
-                  alt="Laminas Soher"
-                  data-aos="fade-up"
-                  data-aos-duration="800"
-               />
-            </div>
+      <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+        <Scissors class="w-8 h-8 mx-auto text-red-600 mb-3" />
 
-            <div class="flex-1">
-               <h2 class="mb-6 text-3xl text-balance">Lâminas Rotativas</h2>
-
-               <p class="mb-6 leading-relaxed">
-                  As lâminas certas garantem cortes padronizados que valorizam
-                  queijos, frios e embutidos, reduzem perdas com melhor
-                  aproveitamento dos alimentos e oferecem alta durabilidade,
-                  diminuindo trocas frequentes e custos extras.
-               </p>
-
-               <p class="mb-6 leading-relaxed">
-                  Trabalhamos com diferentes modelos para atender às mais
-                  variadas necessidades:
-               </p>
-
-               <ul class="space-y-2 mb-8">
-                  <li class="flex items-start gap-2">
-                     <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
-                     <span>Lâminas serrilhadas e teflonadas de até 460 mm</span>
-                  </li>
-
-                  <li class="flex items-start gap-2">
-                     <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
-                     <span>Fabricação sob medida de lâminas até 370 mm</span>
-                  </li>
-
-                  <li class="flex items-start gap-2">
-                     <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
-                     <span>Fio liso normal e teflonadas</span>
-                  </li>
-               </ul>
-
-               <a
-               href="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
-                  class="js-contact-button inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium"
-               >
-                  <BrandIcon
-                     name="whatsapp"
-                     class="w-5 h-5 mr-2 text-white fill-white"
-                  />
-                  Fale com um vendedor
-               </a>
-            </div>
-         </div>
+        <h3 class="text-lg font-medium mb-1 text-red-600">
+          Eficiência no corte
+        </h3>
+        <p class="text-neutral-950 leading-relaxed">
+          Precisão que garante melhor aproveitamento e padronização
+        </p>
       </div>
-   </section>
 
-   <section class="bg-neutral-50 py-28">
-      <div
-         class="container mx-auto px-4 md:px-6 lg:px-8"
-         data-aos="fade-up"
-         data-aos-duration="600"
-      >
-         <div
-            class="max-w-3xl mx-auto text-center md:text-left md:flex-1 mb-12"
-         >
-            <h2 class="mb-4 text-4xl font-medium text-balance text-center">
-               Nossos Serviços
-            </h2>
-            <p class="text-lg leading-relaxed text-center">
-               Oferecemos serviços de afiação profissional de lâminas e
-               manutenção das máquinas.
-            </p>
-         </div>
+      <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+        <Headphones class="w-8 h-8 mx-auto text-red-600 mb-3" />
 
-         <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2">
-            <div class="border-t border-b border-neutral-200 px-6 py-12">
-               <h3 class="text-lg  xl:text-2xl font-medium mb-3 text-red-600">
-                  Afiação de Lâminas
-               </h3>
-               <p>
-                  Afiação profissional de lâminas, garantindo que cada corte
-                  continue preciso e econômico, sem a necessidade de trocas
-                  frequentes.
-               </p>
-            </div>
-            <div
-               class="border-t border-b md:border-l border-neutral-200 px-6 py-12"
-            >
-               <h3 class="text-lg  xl:text-2xl font-medium mb-3 text-red-600">Manutenção</h3>
-               <p>
-                  Serviços completos de manutenção preventiva e corretiva
-                  reduzindo riscos de falhas e evitando paradas que prejudicam a
-                  produção.
-               </p>
-            </div>
-         </div>
-
-         <div class="flex justify-center mt-12">
-            <a
-               href="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
-               class="js-contact-button inline-flex w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition"
-            >
-               <BrandIcon
-                  name="whatsapp"
-                  class="w-5 h-5 mr-2 text-white fill-white"
-               />
-               Solicite um orçamento
-            </a>
-         </div>
+        <h3 class="text-lg font-medium mb-1 text-red-600">Suporte Técnico</h3>
+        <p class="text-neutral-950 leading-relaxed">
+          Suporte técnico especializado sempre que a sua empresa precisar
+        </p>
       </div>
-   </section>
+    </div>
+  </div>
+  </section>
 
-   <section>
-      <div class="max-w-4xl texte-center mx-auto px-4 md:px-6 lg:px-8 py-28">
-         <h2 class="text-center text-3xl font-medium mb-4">
-            O que dizem nossos clientes
-         </h2>
-         <p class="leading-relaxed text-lg mb-12 text-center text-balance">
-            Depoimentos reais de clientes que aumentaram eficiência,
-            produtividade e qualidade com nossos equipamentos
-         </p>
 
-         <LiteYoutubeEmbed
-            videoId="oEzRk7UpFiI"
-            playLabel="Depoimentos de Clientes"
-            class="mx-auto"
-         />
+  <section class="bg-white">
+    <div class="container mx-auto px-4 md:px-6 lg:px-8 py-32 bg-white">
+           
+      <div class="max-w-3xl">
+        <h2
+          class="mb-6 text-3xl text-balance"
+          data-aos="fade-in"
+          data-aos-duration="900"
+        >
+          Nossas fatiadoras são desenvolvidas para atender diferentes demandas
+          do mercado alimentício, garantindo eficiência, qualidade e
+          produtividade
+        </h2>
+
+        <p class="mb-12 text-base xl:text-lg leading-relaxed">
+          As fatiadoras da Soher Máquinas são a escolha ideal para quem busca
+          precisão e resultados nos segmentos de:
+        </p>
       </div>
-   </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div class="border-t border-b border-neutral-200 px-6 py-12">
+          <h3 class="text-lg font-medium mb-3 text-red-600">Supermercados</h3>
+          <p>
+            Mais agilidade e cortes padronizados que valorizam o produto na
+            gôndola.
+          </p>
+        </div>
+        <div
+          class="border-t border-b md:border-l md:border-r border-neutral-200 px-6 py-12"
+        >
+          <h3 class="text-lg font-medium mb-3 text-red-600">Laticínios</h3>
+          <p>
+            Precisão no corte, garantindo melhor aproveitamento e redução de
+            perdas.
+          </p>
+        </div>
+        <div class="border-t border-b border-neutral-200 px-6 py-12">
+          <h3 class="text-lg font-medium mb-3 text-red-600">Frigoríficos</h3>
+          <p>
+            Robustez e alto desempenho para suportar grandes volumes de produção
+            diária.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section>
+    <div class="container mx-auto px-4 md:px-6 lg:px-8 pb-32 bg-white">
+      <div class="flex flex-col md:flex-row gap-10 md:gap-20 items-center">
+        <div class="flex-1">
+          <Image
+            src={imgLaminas}
+            alt="Laminas Soher"
+            data-aos="fade-up"
+            data-aos-duration="800"
+          />
+        </div>
+
+        <div class="flex-1">
+          <h2 class="mb-6 text-3xl text-balance">Lâminas Rotativas</h2>
+
+          <p class="mb-6 leading-relaxed">
+            As lâminas certas garantem cortes padronizados que valorizam
+            queijos, frios e embutidos, reduzem perdas com melhor aproveitamento
+            dos alimentos e oferecem alta durabilidade, diminuindo trocas
+            frequentes e custos extras.
+          </p>
+
+          <p class="mb-6 leading-relaxed">
+            Trabalhamos com diferentes modelos para atender às mais variadas
+            necessidades:
+          </p>
+
+          <ul class="space-y-2 mb-8">
+            <li class="flex items-start gap-2">
+              <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+              <span>Lâminas serrilhadas e teflonadas de até 460 mm</span>
+            </li>
+
+            <li class="flex items-start gap-2">
+              <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+              <span>Fabricação sob medida de lâminas até 370 mm</span>
+            </li>
+
+            <li class="flex items-start gap-2">
+              <SquareCheck class="w-4 h-4 shrink-0 mt-1 text-red-600" />
+              <span>Fio liso normal e teflonadas</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
+            class="js-contact-button inline-flex items-center justify-center w-full md:w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium"
+          >
+            <BrandIcon
+              name="whatsapp"
+              class="w-5 h-5 mr-2 text-white fill-white"
+            />
+            Fale com um vendedor
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="bg-neutral-100 py-28">
+    <div
+      class="container mx-auto px-4 md:px-6 lg:px-8"
+      data-aos="fade-up"
+      data-aos-duration="600"
+    >
+      <div class="max-w-3xl mx-auto text-center md:text-left md:flex-1 mb-12">
+        <h2 class="mb-4 text-4xl font-medium text-balance text-center">
+          Nossos Serviços
+        </h2>
+        <p class="text-lg leading-relaxed text-center">
+          Oferecemos serviços de afiação profissional de lâminas e manutenção
+          das máquinas.
+        </p>
+      </div>
+
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2">
+        <div class="border-t border-b border-neutral-200 px-6 py-12">
+          <h3 class="text-lg xl:text-2xl font-medium mb-3 text-red-600">
+            Afiação de Lâminas
+          </h3>
+          <p>
+            Afiação profissional de lâminas, garantindo que cada corte continue
+            preciso e econômico, sem a necessidade de trocas frequentes.
+          </p>
+        </div>
+        <div
+          class="border-t border-b md:border-l border-neutral-200 px-6 py-12"
+        >
+          <h3 class="text-lg xl:text-2xl font-medium mb-3 text-red-600">
+            Manutenção
+          </h3>
+          <p>
+            Serviços completos de manutenção preventiva e corretiva reduzindo
+            riscos de falhas e evitando paradas que prejudicam a produção.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-12">
+        <a
+          href="https://wa.me/5551999833922?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos%20da%20Soher%20M%C3%A1quinas."
+          class="js-contact-button inline-flex w-auto px-6 py-3 rounded-md bg-red-600 text-white font-medium hover:bg-red-700 transition"
+        >
+          <BrandIcon
+            name="whatsapp"
+            class="w-5 h-5 mr-2 text-white fill-white"
+          />
+          Solicite um orçamento
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="max-w-4xl texte-center mx-auto px-4 md:px-6 lg:px-8 py-28">
+      <h2 class="text-center text-3xl font-medium mb-4">
+        O que dizem nossos clientes
+      </h2>
+      <p class="leading-relaxed text-lg mb-12 text-center text-balance">
+        Depoimentos reais de clientes que aumentaram eficiência, produtividade e
+        qualidade com nossos equipamentos
+      </p>
+
+      <LiteYoutubeEmbed
+        videoId="oEzRk7UpFiI"
+        playLabel="Depoimentos de Clientes"
+        class="mx-auto"
+      />
+    </div>
+  </section>
 </Layout>
